@@ -1,0 +1,536 @@
+/* === Variables === */
+:root {
+    --color-primario: #2563eb;
+    --color-primario-hover: #1d4ed8;
+    --color-secundario: #64748b;
+    --color-secundario-hover: #475569;
+    --color-exito: #16a34a;
+    --color-exito-hover: #15803d;
+    --color-peligro: #dc2626;
+    --color-peligro-hover: #b91c1c;
+    --color-advertencia: #f59e0b;
+    --color-fondo: #f1f5f9;
+    --color-superficie: #ffffff;
+    --color-texto: #1e293b;
+    --color-texto-claro: #64748b;
+    --color-borde: #e2e8f0;
+    --fuente-principal: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --radio-borde: 8px;
+    --sombra: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --sombra-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* === Reset y base === */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* === Utilidades === */
+.oculto {
+    display: none !important;
+}
+
+/* === Header === */
+header {
+    background: linear-gradient(135deg, var(--color-primario), #1e40af);
+    color: #fff;
+    text-align: center;
+    padding: 2rem 1rem;
+    box-shadow: var(--sombra);
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* === Main === */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+section {
+    margin-bottom: 2rem;
+    background-color: var(--color-superficie);
+    padding: 1.5rem;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra);
+}
+
+section h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-borde);
+}
+
+/* === Sección cliente === */
+.campo-cliente {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.campo-cliente label {
+    font-weight: 600;
+}
+
+.campo-cliente input {
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 1rem;
+    width: 280px;
+    transition: border-color 0.2s;
+}
+
+.campo-cliente input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+.campo-cliente input.valido {
+    border-color: var(--color-exito);
+}
+
+.campo-cliente input.invalido {
+    border-color: var(--color-peligro);
+}
+
+.mensaje-error {
+    color: var(--color-peligro);
+    font-size: 0.85rem;
+}
+
+/* === Controles del catálogo === */
+.controles-catalogo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+#buscador {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+#buscador:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+.filtros-categoria {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-filtro {
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--color-borde);
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-filtro:hover {
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+}
+
+.btn-filtro.activo {
+    background: var(--color-primario);
+    border-color: var(--color-primario);
+    color: #fff;
+}
+
+/* === Catálogo: Grid de tarjetas === */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.tarjeta-producto {
+    position: relative;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 1.25rem;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-hover);
+}
+
+.tarjeta-producto .emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta-producto .badge-categoria {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    background: var(--color-fondo);
+    color: var(--color-texto-claro);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.tarjeta-producto h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+}
+
+.tarjeta-producto .descripcion {
+    font-size: 0.85rem;
+    color: var(--color-texto-claro);
+    margin-bottom: 0.6rem;
+    flex-grow: 1;
+}
+
+.tarjeta-producto .precio {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    margin-bottom: 0.4rem;
+}
+
+.tarjeta-producto .stock {
+    font-size: 0.8rem;
+    color: var(--color-exito);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.tarjeta-producto .stock.agotado {
+    color: var(--color-peligro);
+}
+
+/* === Botones === */
+.btn {
+    padding: 0.55rem 1.25rem;
+    border: none;
+    border-radius: var(--radio-borde);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: #fff;
+}
+
+.btn-primario:hover:not(:disabled) {
+    background-color: var(--color-primario-hover);
+}
+
+.btn-secundario {
+    background-color: var(--color-secundario);
+    color: #fff;
+}
+
+.btn-secundario:hover:not(:disabled) {
+    background-color: var(--color-secundario-hover);
+}
+
+.btn-peligro {
+    background-color: var(--color-peligro);
+    color: #fff;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+}
+
+.btn-peligro:hover:not(:disabled) {
+    background-color: var(--color-peligro-hover);
+}
+
+.btn-agregar {
+    background-color: var(--color-exito);
+    color: #fff;
+    margin-top: auto;
+}
+
+.btn-agregar:hover:not(:disabled) {
+    background-color: var(--color-exito-hover);
+}
+
+/* === Carrito === */
+.mensaje-vacio {
+    text-align: center;
+    color: var(--color-texto-claro);
+    padding: 1.5rem;
+    background-color: var(--color-fondo);
+    border: 1px dashed var(--color-borde);
+    border-radius: var(--radio-borde);
+}
+
+.tabla-wrapper {
+    overflow-x: auto;
+}
+
+#tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-superficie);
+    border-radius: var(--radio-borde);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    margin-bottom: 1rem;
+}
+
+#tabla-carrito th,
+#tabla-carrito td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+#tabla-carrito thead {
+    background-color: var(--color-fondo);
+}
+
+/* === Control de cantidad === */
+.control-cantidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 0.15rem 0.35rem;
+}
+
+.btn-cant {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.btn-cant:hover:not(:disabled) {
+    background: var(--color-primario);
+    color: #fff;
+}
+
+.btn-cant:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.cantidad {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* === Cupones === */
+.cupones-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    background-color: var(--color-fondo);
+    border-radius: var(--radio-borde);
+    margin-bottom: 1rem;
+}
+
+.cupones-area label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.cupones-area input {
+    padding: 0.45rem 0.75rem;
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    width: 160px;
+}
+
+.cupones-area input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+.mensaje-cupon {
+    font-size: 0.85rem;
+    color: var(--color-texto-claro);
+}
+
+.mensaje-cupon.exito {
+    color: var(--color-exito);
+    font-weight: 600;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--color-peligro);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0;
+}
+
+/* === Totales === */
+.totales {
+    background-color: var(--color-fondo);
+    border-radius: var(--radio-borde);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    max-width: 360px;
+    margin-left: auto;
+}
+
+.linea-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+}
+
+.linea-total.descuento-linea {
+    color: var(--color-exito);
+}
+
+.linea-total.total-final {
+    border-top: 2px solid var(--color-borde);
+    margin-top: 0.5rem;
+    padding-top: 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+#acciones-carrito {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+/* === Footer === */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--color-texto-claro);
+    font-size: 0.85rem;
+}
+
+footer code {
+    background: var(--color-borde);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--color-texto);
+}
+
+.cupones-info {
+    margin-top: 0.4rem;
+}
+
+/* === Responsive === */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    section {
+        padding: 1rem;
+    }
+
+    .campo-cliente {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .campo-cliente input {
+        width: 100%;
+    }
+
+    .grid-productos {
+        grid-template-columns: 1fr;
+    }
+
+    #tabla-carrito th,
+    #tabla-carrito td {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    #acciones-carrito {
+        flex-direction: column;
+    }
+
+    #acciones-carrito .btn {
+        width: 100%;
+    }
+
+    .totales {
+        max-width: 100%;
+    }
+
+    .cupones-area input {
+        width: 100%;
+    }
+}

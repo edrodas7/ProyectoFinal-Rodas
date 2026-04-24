@@ -1,0 +1,92 @@
+[
+    {
+        "id": 1,
+        "nombre": "Mouse Inalámbrico",
+        "precio": 75,
+        "descripcion": "Mouse ergonómico con conexión Bluetooth y batería recargable.",
+        "imagen": "🖱️",
+        "categoria": "Periféricos",
+        "stock": 20
+    },
+    {
+        "id": 2,
+        "nombre": "Teclado Mecánico RGB",
+        "precio": 350,
+        "descripcion": "Teclado retroiluminado con switches azules y reposamuñecas.",
+        "imagen": "⌨️",
+        "categoria": "Periféricos",
+        "stock": 12
+    },
+    {
+        "id": 3,
+        "nombre": "Teclado Inalámbrico Slim",
+        "precio": 180,
+        "descripcion": "Teclado compacto Bluetooth de bajo perfil para oficina.",
+        "imagen": "⌨️",
+        "categoria": "Periféricos",
+        "stock": 8
+    },
+    {
+        "id": 4,
+        "nombre": "Monitor 24\" Full HD",
+        "precio": 1200,
+        "descripcion": "Monitor IPS 24 pulgadas a 75Hz con panel sin bordes.",
+        "imagen": "🖥️",
+        "categoria": "Monitores",
+        "stock": 6
+    },
+    {
+        "id": 5,
+        "nombre": "Monitor 27\" 4K",
+        "precio": 2800,
+        "descripcion": "Monitor 4K UHD 27 pulgadas con HDR10 y USB-C.",
+        "imagen": "🖥️",
+        "categoria": "Monitores",
+        "stock": 4
+    },
+    {
+        "id": 6,
+        "nombre": "Audífonos Gaming 7.1",
+        "precio": 450,
+        "descripcion": "Audífonos cerrados con micrófono y sonido envolvente 7.1.",
+        "imagen": "🎧",
+        "categoria": "Audio",
+        "stock": 10
+    },
+    {
+        "id": 7,
+        "nombre": "Bocinas Bluetooth",
+        "precio": 280,
+        "descripcion": "Par de bocinas estéreo con conexión Bluetooth 5.0.",
+        "imagen": "🔊",
+        "categoria": "Audio",
+        "stock": 15
+    },
+    {
+        "id": 8,
+        "nombre": "Webcam HD 1080p",
+        "precio": 350,
+        "descripcion": "Cámara web Full HD con enfoque automático y micrófono.",
+        "imagen": "📷",
+        "categoria": "Accesorios",
+        "stock": 9
+    },
+    {
+        "id": 9,
+        "nombre": "Mousepad XL",
+        "precio": 85,
+        "descripcion": "Mousepad extendido de 80x30 cm con base antideslizante.",
+        "imagen": "🟦",
+        "categoria": "Accesorios",
+        "stock": 25
+    },
+    {
+        "id": 10,
+        "nombre": "Hub USB-C 7 en 1",
+        "precio": 320,
+        "descripcion": "Adaptador con HDMI 4K, USB 3.0, lector SD y carga PD.",
+        "imagen": "🔌",
+        "categoria": "Accesorios",
+        "stock": 14
+    }
+]

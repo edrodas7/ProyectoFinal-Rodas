@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChirhoStore - Simulador de Compra</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Librerías externas (CSS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+
+    <header>
+        <h1>ChirhoStore</h1>
+        <p>Simulador de compra — selecciona productos y completa tu pedido.</p>
+    </header>
+
+    <main>
+        <!-- Sección: Datos del cliente -->
+        <section id="seccion-cliente">
+            <h2>Datos del Cliente</h2>
+            <div class="campo-cliente">
+                <label for="nombre-cliente">Nombre:</label>
+                <input type="text" id="nombre-cliente" placeholder="Ingresa tu nombre">
+                <span id="error-nombre" class="mensaje-error oculto">El nombre es obligatorio.</span>
+            </div>
+        </section>
+
+        <!-- Sección: Catálogo con filtros y búsqueda -->
+        <section id="seccion-catalogo">
+            <h2>Catálogo de Productos</h2>
+            <div class="controles-catalogo">
+                <input type="search" id="buscador" placeholder="Buscar producto...">
+                <div id="filtros-categoria" class="filtros-categoria"></div>
+            </div>
+            <div id="catalogo" class="grid-productos"></div>
+            <p id="sin-resultados" class="mensaje-vacio oculto">No se encontraron productos con esos criterios.</p>
+        </section>
+
+        <!-- Sección: Carrito -->
+        <section id="seccion-carrito">
+            <h2>Carrito de Compras</h2>
+
+            <div id="carrito-vacio" class="mensaje-vacio">
+                <p>Tu carrito está vacío. Agrega productos desde el catálogo.</p>
+            </div>
+
+            <div class="tabla-wrapper">
+                <table id="tabla-carrito" class="oculto">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio Unit.</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-carrito"></tbody>
+                </table>
+            </div>
+
+            <!-- Cupones -->
+            <div id="cupones-area" class="cupones-area oculto">
+                <label for="input-cupon">Código de cupón:</label>
+                <input type="text" id="input-cupon" placeholder="Ej: DIE10">
+                <button id="btn-aplicar-cupon" class="btn btn-secundario">Aplicar</button>
+                <span id="mensaje-cupon" class="mensaje-cupon"></span>
+            </div>
+
+            <!-- Totales -->
+            <div id="totales" class="totales oculto">
+                <div class="linea-total"><span>Subtotal:</span> <span id="subtotal">Q0.00</span></div>
+                <div class="linea-total descuento-linea"><span>Descuento:</span> <span id="descuento">Q0.00</span></div>
+                <div class="linea-total"><span>IVA (12%):</span> <span id="iva">Q0.00</span></div>
+                <div class="linea-total total-final"><span>Total:</span> <span id="total">Q0.00</span></div>
+            </div>
+
+            <div id="acciones-carrito" class="oculto">
+                <button id="btn-vaciar" class="btn btn-secundario">Vaciar carrito</button>
+                <button id="btn-confirmar" class="btn btn-primario">Confirmar compra</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ChirhoStore &mdash; Simulador de Compra (Proyecto Final)</p>
+        <p class="cupones-info">
+            Cupones disponibles: <code>DIE10</code> · <code>DIE20</code> · <code>BIENVENIDO</code>
+        </p>
+    </footer>
+
+    <!-- Librerías externas (JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Lógica del simulador -->
+    <script src="js/simulador.js"></script>
+</body>
+</html>
